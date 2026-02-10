@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - Emergency NeuMünster</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar"></aside>
+        
+        <main class="main-content">
+            <header class="page-header flex-between">
+                <div>
+                    <h1>Staff Dashboard</h1>
+                    <p>Übersicht und Verwaltung</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="btn btn-secondary btn-sm">📢 Ankündigung</button>
+                    <button class="btn btn-secondary btn-sm">🔔 Benachrichtigungen</button>
+                </div>
+            </header>
+
+            <div class="container container-wide">
+                <div class="alert alert-success mb-3">
+                    <div style="display:flex;align-items:center;gap:1rem;">
+                        <span class="status online" style="width:12px;height:12px;"></span>
+                        <div style="flex:1;">
+                            <strong>Server Online</strong>
+                            <span style="font-size:0.85rem;opacity:0.9;margin-left:1rem;">42 Spieler aktiv · Ping: 28ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-4 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">387</div>
+                        <div class="stat-label">Registrierte Spieler</div>
+                        <span class="stat-change positive">+12 diese Woche</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-value">42</div>
+                        <div class="stat-label">Aktive Spieler</div>
+                        <span class="stat-change positive">+5 seit gestern</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Einsätze heute</div>
+                        <span class="stat-change positive">+23%</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-value">98%</div>
+                        <div class="stat-label">Server Uptime</div>
+                        <span class="stat-change positive">Stabil</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h2 class="card-title mb-2">📋 Letzte Aktivitäten</h2>
+                        <div id="activityList">
+                            <div class="card mb-2" style="background:rgba(15,18,32,0.6);border-left:3px solid var(--primary);padding:0.8rem;">
+                                <div class="flex-between mb-1">
+                                    <strong style="font-size:0.9rem;">Max Mustermann</strong>
+                                    <span class="text-muted" style="font-size:0.75rem;">vor 5 Minuten</span>
+                                </div>
+                                <p class="text-secondary" style="font-size:0.85rem;margin:0;">Hat einen neuen Spieler freigeschaltet</p>
+                            </div>
+                            <div class="card mb-2" style="background:rgba(15,18,32,0.6);border-left:3px solid var(--primary);padding:0.8rem;">
+                                <div class="flex-between mb-1">
+                                    <strong style="font-size:0.9rem;">Lisa Schmidt</strong>
+                                    <span class="text-muted" style="font-size:0.75rem;">vor 12 Minuten</span>
+                                </div>
+                                <p class="text-secondary" style="font-size:0.85rem;margin:0;">Hat eine Verwarnung erteilt</p>
+                            </div>
+                            <div class="card mb-2" style="background:rgba(15,18,32,0.6);border-left:3px solid var(--primary);padding:0.8rem;">
+                                <div class="flex-between mb-1">
+                                    <strong style="font-size:0.9rem;">Tom Becker</strong>
+                                    <span class="text-muted" style="font-size:0.75rem;">vor 23 Minuten</span>
+                                </div>
+                                <p class="text-secondary" style="font-size:0.85rem;margin:0;">Hat ein Support-Ticket geschlossen</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="card mb-3">
+                            <h2 class="card-title mb-2">⚡ Schnellaktionen</h2>
+                            <a href="staffteam.html" class="card mb-2" style="display:block;text-decoration:none;background:rgba(79,124,255,0.1);border:1px solid rgba(79,124,255,0.2);padding:1rem;">
+                                <div style="font-weight:600;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.6rem;">
+                                    👥 Staff verwalten
+                                </div>
+                                <div class="text-muted" style="font-size:0.8rem;">Team-Mitglieder ansehen</div>
+                            </a>
+                            <a href="staff.chat.html" class="card mb-2" style="display:block;text-decoration:none;background:rgba(79,124,255,0.1);border:1px solid rgba(79,124,255,0.2);padding:1rem;">
+                                <div style="font-weight:600;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.6rem;">
+                                    💬 Team Chat öffnen
+                                </div>
+                                <div class="text-muted" style="font-size:0.8rem;">Mit dem Staff kommunizieren</div>
+                            </a>
+                        </div>
+
+                        <div class="card">
+                            <h2 class="card-title mb-2">⚠️ Offene Aufgaben</h2>
+                            <div class="card mb-2" style="background:rgba(251,191,36,0.1);border-left:3px solid var(--warning);padding:0.8rem;">
+                                <p class="text-warning" style="margin:0;font-size:0.85rem;">3 Support-Tickets warten auf Bearbeitung</p>
+                            </div>
+                            <div class="card mb-2" style="background:rgba(255,107,107,0.1);border-left:3px solid var(--secondary);padding:0.8rem;">
+                                <p class="text-danger" style="margin:0;font-size:0.85rem;">1 Spieler-Beschwerde prüfen</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="sidebar.js"></script>
+    <script>
+        FirebaseAuth.onAuthStateChanged(async (authState) => {
+            if (!authState.isAuthenticated) {
+                window.location.href = 'index.html';
+                return;
+            }
+            const isStaff = await FirebaseAuth.isStaffMember(FirebaseAuth.getCurrentUser());
+            if (!isStaff) {
+                alert('Zugriff verweigert. Diese Seite ist nur für Staff-Mitglieder.');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency NeuMünster - Startseite</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon"></div>
+                    <div class="sidebar-logo-text">Emergency NeuMünster</div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-heading">Navigation</h3>
+                    <nav class="sidebar-nav">
+                        <a href="index.html" class="active">
+                            <span class="icon">🏠</span>
+                            Startseite
+                        </a>
+                        <a href="staffteam.html">
+                            <span class="icon">👥</span>
+                            Staff Team
+                        </a>
+                    </nav>
+                </div>
+
+                <div id="staffNavSection" class="sidebar-section hidden">
+                    <h3 class="sidebar-heading">Staff Bereich</h3>
+                    <nav class="sidebar-nav">
+                        <a href="staffrules.html">
+                            <span class="icon">📋</span>
+                            Staff Regeln
+                        </a>
+                        <a href="staff.homepage.html">
+                            <span class="icon">🎯</span>
+                            Dashboard
+                        </a>
+                        <a href="staff.chat.html">
+                            <span class="icon">💬</span>
+                            Team Chat
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="sidebar-footer" id="sidebarFooter">
+                <button class="btn btn-primary btn-block" onclick="showLoginModal()">
+                    🔐 Anmelden
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header hero">
+                <h1>Emergency NeuMünster</h1>
+                <p>Realistische Rettungseinsätze · Professionelle Community · Authentisches Roleplay</p>
+            </header>
+
+            <div class="container">
+                <!-- Hero Section -->
+                <div class="card text-center mb-4">
+                    <h2 class="text-primary mb-2">Willkommen bei Emergency NeuMünster</h2>
+                    <p class="text-secondary" style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                        Tauche ein in die Welt der Rettungsdienste und erlebe spannende Einsätze in NeuMünster. 
+                        Ob Notarzt, Rettungssanitäter oder Feuerwehrmann – bei uns findest du realistische 
+                        Roleplay-Szenarien und eine engagierte Community.
+                    </p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-4 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-value">387</div>
+                        <div class="stat-label">Aktive Mitglieder</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🚨</div>
+                        <div class="stat-value">2,456</div>
+                        <div class="stat-label">Absolvierte Einsätze</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-value">4.9</div>
+                        <div class="stat-label">Community Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-value">24/7</div>
+                        <div class="stat-label">Server Online</div>
+                    </div>
+                </div>
+
+                <!-- Features Section -->
+                <h2 class="text-primary text-center mb-3">Was uns auszeichnet</h2>
+                <div class="grid grid-auto mb-4">
+                    <div class="card">
+                        <div class="stat-icon">🚑</div>
+                        <h3 class="card-title">Realistische Einsätze</h3>
+                        <p class="card-body">Authentische Notfall-Szenarien basierend auf echten Rettungsdienst-Protokollen und realen Einsatzsituationen.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon">🎓</div>
+                        <h3 class="card-title">Professionelle Ausbildung</h3>
+                        <p class="card-body">Umfassendes Trainings-System mit Zertifizierungen vom Ersthelfer bis zum Notarzt.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon">🏥</div>
+                        <h3 class="card-title">Detaillierte Systeme</h3>
+                        <p class="card-body">Medizinische Behandlungen, Fahrzeugflotten und Einsatzleitstelle mit realistischen Abläufen.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon">👨‍⚕️</div>
+                        <h3 class="card-title">Verschiedene Rollen</h3>
+                        <p class="card-body">Rettungssanitäter, Notarzt, Feuerwehr, Polizei und Leitstellen-Disponenten.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon">🌟</div>
+                        <h3 class="card-title">Aktive Community</h3>
+                        <p class="card-body">Engagierte Spieler, hilfsbereites Staff-Team und regelmäßige Events.</p>
+                    </div>
+                    <div class="card">
+                        <div class="stat-icon">🔊</div>
+                        <h3 class="card-title">Voice & Text RP</h3>
+                        <p class="card-body">Realistische Kommunikation über Funk, Telefon und persönlichen Kontakt.</p>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="card text-center" style="background: linear-gradient(135deg, rgba(79,124,255,0.15), rgba(107,143,255,0.1)); border-color: rgba(79,124,255,0.3);">
+                    <h2 class="text-primary mb-2">Bereit für deinen ersten Einsatz?</h2>
+                    <p class="text-secondary mb-3" style="font-size: 1.1rem;">Werde Teil unserer Community und erlebe unvergessliche Roleplay-Momente</p>
+                    <button class="btn btn-primary btn-lg" onclick="showLoginModal()">Jetzt starten</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Anmelden</h2>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label" for="email">E-Mail</label>
+                        <input type="email" id="email" class="form-input" placeholder="deine@email.de" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Passwort</label>
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <div id="loginError" class="form-error hidden"></div>
+                    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                        Anmelden
+                    </button>
+                </form>
+                <div class="text-center mt-2">
+                    <a href="#" onclick="handlePasswordReset()" class="text-primary" style="font-size: 0.85rem; text-decoration: none;">Passwort vergessen?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase.js"></script>
+
+    <script>
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginError').classList.add('hidden');
+        }
+
+        function closeModalOnOverlay(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeLoginModal();
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorDiv = document.getElementById('loginError');
+            
+            loginBtn.innerHTML = '<span class="loading"></span> Anmelden...';
+            loginBtn.disabled = true;
+            errorDiv.classList.add('hidden');
+            
+            const result = await FirebaseAuth.loginWithEmail(email, password);
+            
+            if (result.success) {
+                const isStaff = await FirebaseAuth.isStaffMember(result.user);
+                closeLoginModal();
+                
+                if (isStaff) {
+                    window.location.href = 'staff.homepage.html';
+                } else {
+                    window.location.reload();
+                }
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.classList.remove('hidden');
+                loginBtn.innerHTML = '🔐 Anmelden';
+                loginBtn.disabled = false;
+            }
+        }
+
+        async function handlePasswordReset() {
+            const email = prompt('Bitte gib deine E-Mail-Adresse ein:');
+            if (!email) return;
+            
+            const result = await FirebaseAuth.sendPasswordReset(email);
+            alert(result.message);
+        }
+
+        function updateUI(authState) {
+            const sidebarFooter = document.getElementById('sidebarFooter');
+            const staffNavSection = document.getElementById('staffNavSection');
+            
+            if (authState.isAuthenticated) {
+                const user = authState.user;
+                
+                FirebaseAuth.isStaffMember(FirebaseAuth.getCurrentUser()).then(isStaff => {
+                    if (isStaff) {
+                        staffNavSection.classList.remove('hidden');
+                    }
+                });
+                
+                sidebarFooter.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-details">
+                            <div class="user-name">${user.displayName}</div>
+                            <div class="user-role">Mitglied</div>
+                        </div>
+                    </div>
+                    <a href="#" onclick="handleLogout()" class="btn btn-outline btn-block btn-sm" style="color: var(--secondary);">
+                        🚪 Abmelden
+                    </a>
+                `;
+            } else {
+                staffNavSection.classList.add('hidden');
+                sidebarFooter.innerHTML = `
+                    <button class="btn btn-primary btn-block" onclick="showLoginModal()">
+                        🔐 Anmelden
+                    </button>
+                `;
+            }
+        }
+
+        async function handleLogout() {
+            if (confirm('Möchtest du dich wirklich abmelden?')) {
+                await FirebaseAuth.logout();
+                window.location.reload();
+            }
+        }
+
+        FirebaseAuth.onAuthStateChanged(updateUI);
+    </script>
+</body>
+</html>

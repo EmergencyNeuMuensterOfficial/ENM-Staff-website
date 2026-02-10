@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Team - Emergency NeuMünster</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon"></div>
+                    <div class="sidebar-logo-text">Emergency NeuMünster</div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-heading">Navigation</h3>
+                    <nav class="sidebar-nav">
+                        <a href="index.html" class="active">
+                            <span class="icon">🏠</span>
+                            Startseite
+                        </a>
+                        <a href="staffteam.html">
+                            <span class="icon">👥</span>
+                            Staff Team
+                        </a>
+                    </nav>
+                </div>
+
+                <div id="staffNavSection" class="sidebar-section hidden">
+                    <h3 class="sidebar-heading">Staff Bereich</h3>
+                    <nav class="sidebar-nav">
+                        <a href="staffrules.html">
+                            <span class="icon">📋</span>
+                            Staff Regeln
+                        </a>
+                        <a href="staff.homepage.html">
+                            <span class="icon">🎯</span>
+                            Dashboard
+                        </a>
+                        <a href="staff.chat.html">
+                            <span class="icon">💬</span>
+                            Team Chat
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="sidebar-footer" id="sidebarFooter">
+                <button class="btn btn-primary btn-block" onclick="showLoginModal()">
+                    🔐 Anmelden
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="page-header">
+                <h1>Staff Team</h1>
+                <p>Unser engagiertes Team für Emergency NeuMünster</p>
+            </header>
+
+            <div class="container">
+                <div class="flex flex-between mb-3">
+                    <div class="flex gap-2">
+                        <button class="btn btn-secondary btn-sm active" onclick="filterStaff('all')">Alle</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterStaff('owner')">Owner</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterStaff('admin')">Admins</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterStaff('moderator')">Moderatoren</button>
+                        <button class="btn btn-outline btn-sm" onclick="filterStaff('support')">Support</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-auto" id="staffGrid">
+                    <!-- Owner -->
+                    <div class="card" data-role="owner">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">👑</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Max Mustermann</h3>
+                                <span class="badge badge-danger">Owner</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit Januar 2023</p>
+                            <p style="font-size:0.85rem">💬 MaxMustermann#0001</p>
+                        </div>
+                    </div>
+
+                    <!-- Admins -->
+                    <div class="card" data-role="admin">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">⚡</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Lisa Schmidt</h3>
+                                <span class="badge badge-primary">Admin</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit März 2023</p>
+                            <p style="font-size:0.85rem">💬 LisaSchmidt#1234</p>
+                        </div>
+                    </div>
+
+                    <div class="card" data-role="admin">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">🔥</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Tom Becker</h3>
+                                <span class="badge badge-primary">Admin</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status offline"></span>Offline</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit April 2023</p>
+                            <p style="font-size:0.85rem">💬 TomB#5678</p>
+                        </div>
+                    </div>
+
+                    <!-- Moderators -->
+                    <div class="card" data-role="moderator">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">🛡️</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Sarah Weber</h3>
+                                <span class="badge badge-success">Moderator</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit Juni 2023</p>
+                            <p style="font-size:0.85rem">💬 SarahW#9012</p>
+                        </div>
+                    </div>
+
+                    <div class="card" data-role="moderator">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">🎯</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Kevin Müller</h3>
+                                <span class="badge badge-success">Moderator</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit Juli 2023</p>
+                            <p style="font-size:0.85rem">💬 KevinM#3456</p>
+                        </div>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="card" data-role="support">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">💡</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Michael Fischer</h3>
+                                <span class="badge badge-warning">Support</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit September 2023</p>
+                            <p style="font-size:0.85rem">💬 MichaelF#2345</p>
+                        </div>
+                    </div>
+
+                    <div class="card" data-role="support">
+                        <div class="flex gap-2 mb-2">
+                            <div class="user-avatar" style="width:50px;height:50px;font-size:1.5rem">🌟</div>
+                            <div>
+                                <h3 class="card-title" style="margin:0">Anna Klein</h3>
+                                <span class="badge badge-warning">Support</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p style="margin-bottom:0.5rem"><span class="status online"></span>Online</p>
+                            <p style="margin-bottom:0.5rem;font-size:0.85rem">📅 Seit Oktober 2023</p>
+                            <p style="font-size:0.85rem">💬 AnnaK#6789</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase.js"></script>
+    <script src="sidebar.js"></script>
+
+    <script>
+        function filterStaff(role) {
+            const cards = document.querySelectorAll('#staffGrid .card');
+            const buttons = document.querySelectorAll('button[onclick^="filterStaff"]');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('btn-secondary', 'active');
+                btn.classList.add('btn-outline');
+            });
+            event.target.classList.remove('btn-outline');
+            event.target.classList.add('btn-secondary', 'active');
+            
+            cards.forEach(card => {
+                if (role === 'all' || card.dataset.role === role) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
