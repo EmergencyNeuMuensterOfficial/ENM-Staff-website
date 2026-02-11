@@ -6,8 +6,12 @@ class StaffPortalApp {
         this.database = window.firebaseDatabase;
         this.staffMembers = [];
         this.announcements = [];
+        this.events = [];
+        this.currentMonth = new Date();
+        this.currentYear = new Date().getFullYear();
         this.announcementsListener = null;
         this.staffListener = null;
+        this.eventsListener = null;
         this.init();
     }
 
@@ -15,6 +19,7 @@ class StaffPortalApp {
         this.setupNavigation();
         this.setupStaffFilters();
         this.setupRealtimeListeners();
+        this.initCalendar();
     }
 
     // Setup realtime listeners for Firebase Realtime Database
@@ -24,6 +29,9 @@ class StaffPortalApp {
         
         // Listen for staff members changes
         this.setupStaffListener();
+        
+        // Listen for events changes
+        this.setupEventsListener();
     }
 
     setupAnnouncementsListener() {
@@ -357,6 +365,261 @@ class StaffPortalApp {
         return div.innerHTML;
     }
 
+    // ===== CALENDAR & EVENTS SYSTEM =====
+    
+    initCalendar() {
+        this.setupCalendarControls();
+        this.renderCalendar();
+    }
+
+    setupEventsListener() {
+        const eventsRef = this.database.ref('events');
+        
+        this.eventsListener = eventsRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            
+            if (data) {
+                // Convert object to array and sort by date
+                this.events = Object.keys(data).map(key => ({
+                    id: key,
+                    ...data[key]
+                })).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                
+                this.renderCalendar();
+                this.renderEventsList();
+            } else {
+                this.events = [];
+                this.renderCalendar();
+                this.renderEmptyEvents();
+            }
+        }, (error) => {
+            console.error("Error loading events:", error);
+            this.renderEmptyEvents();
+        });
+    }
+
+    setupCalendarControls() {
+        const prevBtn = document.getElementById('prev-month');
+        const nextBtn = document.getElementById('next-month');
+        const todayBtn = document.getElementById('today-btn');
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                this.currentMonth.setMonth(this.currentMonth.getMonth() - 1);
+                this.renderCalendar();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                this.currentMonth.setMonth(this.currentMonth.getMonth() + 1);
+                this.renderCalendar();
+            });
+        }
+
+        if (todayBtn) {
+            todayBtn.addEventListener('click', () => {
+                this.currentMonth = new Date();
+                this.renderCalendar();
+            });
+        }
+    }
+
+    renderCalendar() {
+        const grid = document.getElementById('calendar-grid');
+        const monthDisplay = document.getElementById('current-month');
+        
+        if (!grid) return;
+
+        const year = this.currentMonth.getFullYear();
+        const month = this.currentMonth.getMonth();
+
+        // Update month display
+        if (monthDisplay) {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+                              'July', 'August', 'September', 'October', 'November', 'December'];
+            monthDisplay.textContent = `${monthNames[month]} ${year}`;
+        }
+
+        grid.innerHTML = '';
+
+        // Add day headers
+        const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        dayNames.forEach(day => {
+            const header = document.createElement('div');
+            header.className = 'calendar-day-header';
+            header.textContent = day;
+            grid.appendChild(header);
+        });
+
+        // Get first day of month and number of days
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        
+        // Adjust for Monday start (getDay() returns 0 for Sunday)
+        let startingDayOfWeek = firstDay.getDay();
+        startingDayOfWeek = startingDayOfWeek === 0 ? 6 : startingDayOfWeek - 1;
+
+        // Get previous month days
+        const prevMonthLastDay = new Date(year, month, 0).getDate();
+        
+        // Add previous month days
+        for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+            const day = prevMonthLastDay - i;
+            const dayElement = this.createCalendarDay(day, month - 1, year, true);
+            grid.appendChild(dayElement);
+        }
+
+        // Add current month days
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = new Date(year, month, day);
+            const isToday = date.getTime() === today.getTime();
+            const dayElement = this.createCalendarDay(day, month, year, false, isToday);
+            grid.appendChild(dayElement);
+        }
+
+        // Add next month days to fill the grid
+        const totalCells = grid.children.length - 7; // Subtract headers
+        const remainingCells = 42 - totalCells; // 6 rows * 7 days
+        
+        for (let day = 1; day <= remainingCells; day++) {
+            const dayElement = this.createCalendarDay(day, month + 1, year, true);
+            grid.appendChild(dayElement);
+        }
+
+        this.renderEventsList();
+    }
+
+    createCalendarDay(day, month, year, otherMonth = false, isToday = false) {
+        const dayElement = document.createElement('div');
+        dayElement.className = `calendar-day ${otherMonth ? 'other-month' : ''} ${isToday ? 'today' : ''}`;
+        
+        const dateKey = this.formatDateKey(new Date(year, month, day));
+        const dayEvents = this.events.filter(event => {
+            const eventDate = this.formatDateKey(new Date(event.timestamp));
+            return eventDate === dateKey;
+        });
+
+        if (dayEvents.length > 0) {
+            dayElement.classList.add('has-events');
+        }
+
+        dayElement.innerHTML = `
+            <div class="day-number">${day}</div>
+            <div class="day-events-indicator">
+                ${dayEvents.slice(0, 3).map(event => 
+                    `<div class="event-dot ${event.type || 'meeting'}"></div>`
+                ).join('')}
+            </div>
+        `;
+
+        return dayElement;
+    }
+
+    renderEventsList() {
+        const eventsList = document.getElementById('events-list');
+        if (!eventsList) return;
+
+        const now = Date.now();
+        const upcomingEvents = this.events
+            .filter(event => event.timestamp >= now)
+            .slice(0, 10); // Show max 10 upcoming events
+
+        if (upcomingEvents.length === 0) {
+            this.renderEmptyEvents();
+            return;
+        }
+
+        eventsList.innerHTML = '';
+
+        upcomingEvents.forEach(event => {
+            const eventCard = this.createEventCard(event);
+            eventsList.appendChild(eventCard);
+        });
+    }
+
+    createEventCard(event) {
+        const card = document.createElement('div');
+        card.className = `event-card ${event.type || 'meeting'}`;
+
+        const eventDate = new Date(event.timestamp);
+        const dateStr = eventDate.toLocaleDateString('en-US', { 
+            weekday: 'short', 
+            month: 'short', 
+            day: 'numeric' 
+        });
+        const timeStr = eventDate.toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+
+        card.innerHTML = `
+            <div class="event-date">${dateStr}</div>
+            <div class="event-title">${this.escapeHtml(event.title || 'Untitled Event')}</div>
+            <div class="event-details">
+                <div class="event-detail-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>${timeStr}</span>
+                </div>
+                ${event.location ? `
+                    <div class="event-detail-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>${this.escapeHtml(event.location)}</span>
+                    </div>
+                ` : ''}
+            </div>
+            <span class="event-type-badge ${event.type || 'meeting'}">
+                ${this.getEventTypeLabel(event.type)}
+            </span>
+        `;
+
+        return card;
+    }
+
+    renderEmptyEvents() {
+        const eventsList = document.getElementById('events-list');
+        if (!eventsList) return;
+
+        eventsList.innerHTML = `
+            <div class="empty-events">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <h4>No Upcoming Events</h4>
+                <p>There are no scheduled events at this time.</p>
+            </div>
+        `;
+    }
+
+    getEventTypeLabel(type) {
+        const labels = {
+            'meeting': 'Meeting',
+            'training': 'Training',
+            'social': 'Social Event'
+        };
+        return labels[type] || 'Event';
+    }
+
+    formatDateKey(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    }
+
     // Cleanup listeners when needed
     destroy() {
         if (this.announcementsListener) {
@@ -364,6 +627,9 @@ class StaffPortalApp {
         }
         if (this.staffListener) {
             this.database.ref('staff').off('value', this.staffListener);
+        }
+        if (this.eventsListener) {
+            this.database.ref('events').off('value', this.eventsListener);
         }
     }
 }

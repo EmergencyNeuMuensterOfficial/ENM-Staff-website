@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emergency NeuMünster - Staff Portal</title>
-    <link rel="" href="">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +16,9 @@
             <div class="login-header">
                 <div class="logo-container">
                     <div class="emergency-badge">
-                        <div class="badge-inner">ENM</div>
+                        <div class="badge-inner">EM</div>
                     </div>
-                    <h1>Emergency NeuMünster</h1>
+                    <h1>EMERGENCY NEUMÜNSTER</h1>
                 </div>
                 <p class="subtitle">Staff Portal Access</p>
             </div>
@@ -63,9 +62,9 @@
             <div class="sidebar-header">
                 <div class="sidebar-logo">
                     <div class="emergency-badge-small">
-                        <div class="badge-inner-small">ENM</div>
+                        <div class="badge-inner-small">EM</div>
                     </div>
-                    <span class="sidebar-title">Emergency NeuMünster</span>
+                    <span class="sidebar-title">EMERGENCY NM</span>
                 </div>
             </div>
             
@@ -185,19 +184,74 @@
 
             <!-- Schedule Page -->
             <div id="schedule-page" class="page-content">
-                <div class="schedule-container">
-                    <h3>Coming Soon</h3>
-                    <p>Staff scheduling system is currently under development.</p>
+                <div class="schedule-header-section">
+                    <div class="schedule-controls">
+                        <div class="schedule-nav">
+                            <button id="prev-month" class="schedule-nav-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <h3 id="current-month">Loading...</h3>
+                            <button id="next-month" class="schedule-nav-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <button id="today-btn" class="btn-secondary small">Today</button>
+                    </div>
+                </div>
+
+                <div class="schedule-content-wrapper">
+                    <!-- Calendar Grid -->
+                    <div class="calendar-container">
+                        <div class="calendar-grid" id="calendar-grid">
+                            <div class="loading-container">
+                                <div class="loading-spinner"></div>
+                                <p>Loading calendar...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events List -->
+                    <div class="events-sidebar">
+                        <h3>Upcoming Events</h3>
+                        <div class="events-list" id="events-list">
+                            <div class="loading-container">
+                                <div class="loading-spinner"></div>
+                                <p>Loading events...</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- Resources Page -->
             <div id="resources-page" class="page-content">
-                <div class="schedule-container">
-                    <h3>Coming Soon</h3>
-                    <p>Staff Resource is currently under development.</p>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📚</div>
+                        <h3>Staff Handbook</h3>
+                        <p>Complete guide for all staff procedures and policies</p>
+                        <button class="btn-secondary">View Handbook</button>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🎮</div>
+                        <h3>Game Commands</h3>
+                        <p>Full list of administrative commands and usage</p>
+                        <button class="btn-secondary">View Commands</button>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">📞</div>
+                        <h3>Emergency Contacts</h3>
+                        <p>Important contact information for staff members</p>
+                        <button class="btn-secondary">View Contacts</button>
+                    </div>
                 </div>
             </div>
+        </main>
+    </div>
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
