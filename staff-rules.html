@@ -1,267 +1,2031 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Rules - Emergency NeuMünster</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="rules-styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emergency NeuMünster | Staff Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-color: #ff3b3b;
+    --primary-dark: #cc2f2f;
+    --secondary-color: #00d4ff;
+    --accent-color: #ffd700;
+    --dark-bg: #0a0e1a;
+    --dark-bg-secondary: #151b2e;
+    --dark-bg-tertiary: #1e2742;
+    --text-primary: #ffffff;
+    --text-secondary: #a8b2d1;
+    --border-color: #2a3f5f;
+    --success-color: #00ff88;
+    --warning-color: #ffaa00;
+    --error-color: #ff3b3b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 280px;
+    background: var(--dark-bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+.sidebar-header {
+    padding: 30px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.emergency-badge-small {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.badge-inner-small {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+}
+
+.sidebar-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    overflow-y: auto;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 4px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--primary-color);
+    border-radius: 0 3px 3px 0;
+    transition: height 0.3s ease;
+}
+
+.nav-item:hover {
+    background: rgba(255, 59, 59, 0.05);
+    color: var(--text-primary);
+}
+
+.nav-item.active {
+    background: rgba(255, 59, 59, 0.1);
+    color: var(--primary-color);
+}
+
+.nav-item.active::before {
+    height: 60%;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.version-info {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    background: var(--dark-bg);
+    min-height: 100vh;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.content-header {
+    background: var(--dark-bg-secondary);
+    padding: 30px 40px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.header-left h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.separator {
+    color: var(--border-color);
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--success-color);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success-color);
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.header-description {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 800px;
+}
+
+/* ===== PAGE CONTENT ===== */
+.page-content {
+    display: none;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: slideInContent 0.4s ease-out;
+}
+
+.page-content.active {
+    display: block;
+}
+
+@keyframes slideInContent {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RULES GRID ===== */
+.rules-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.rule-card {
+    background: var(--dark-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.rule-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-color);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.rule-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-color);
+}
+
+.rule-card:hover::before {
+    transform: scaleY(1);
+}
+
+.rule-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.rule-number {
+    min-width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    flex-shrink: 0;
+}
+
+.rule-title-section {
+    flex: 1;
+}
+
+.rule-category {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.rule-category.grundlagen { background: rgba(0, 212, 255, 0.2); color: var(--secondary-color); }
+.rule-category.kommunikation { background: rgba(0, 255, 136, 0.2); color: var(--success-color); }
+.rule-category.moderation { background: rgba(255, 215, 0, 0.2); color: var(--accent-color); }
+.rule-category.sicherheit { background: rgba(255, 59, 59, 0.2); color: var(--primary-color); }
+.rule-category.recht { background: rgba(168, 178, 209, 0.2); color: var(--text-secondary); }
+
+.rule-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.rule-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.rule-content {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.rule-content p {
+    margin-bottom: 15px;
+}
+
+.rule-content strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.rule-examples {
+    background: rgba(255, 59, 59, 0.05);
+    border-left: 3px solid var(--primary-color);
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+.rule-examples h4 {
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.rule-examples ul {
+    list-style: none;
+    padding: 0;
+}
+
+.rule-examples li {
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.rule-examples li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.rule-warning {
+    background: rgba(255, 170, 0, 0.1);
+    border: 1px solid rgba(255, 170, 0, 0.3);
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.warning-icon {
+    color: var(--warning-color);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.warning-text {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.rule-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.severity-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.severity-badge.critical { background: rgba(255, 59, 59, 0.2); color: var(--error-color); }
+.severity-badge.high { background: rgba(255, 170, 0, 0.2); color: var(--warning-color); }
+.severity-badge.medium { background: rgba(0, 212, 255, 0.2); color: var(--secondary-color); }
+.severity-badge.low { background: rgba(0, 255, 136, 0.2); color: var(--success-color); }
+
+.rule-reference {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ===== CATEGORY FILTER ===== */
+.category-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background: var(--dark-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filter-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+/* ===== STATS CARDS ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--dark-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    
+    .sidebar-title,
+    .nav-item span {
+        display: none;
+    }
+    
+    .main-content {
+        margin-left: 70px;
+    }
+    
+    .content-header {
+        padding: 20px;
+    }
+    
+    .page-content {
+        padding: 20px;
+    }
+    
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .rule-header {
+        flex-direction: column;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
-<body class="rules-page">
-    <!-- Header -->
-    <header class="rules-header">
-        <div class="rules-header-content">
-            <a href="index.html" class="back-button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                Back to Portal
-            </a>
-            
-            <div class="rules-header-title">
-                <div class="emergency-badge-small">
-                    <div class="badge-inner-small">EM</div>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <div class="emergency-badge-small">
+                <div class="badge-inner-small">E</div>
+            </div>
+            <div class="sidebar-title">EMERGENCY<br>NEUMÜNSTER</div>
+        </div>
+    </div>
+    
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="regelwerk">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+            </svg>
+            <span>Regelwerk</span>
+        </a>
+        
+        <a href="#" class="nav-item" data-page="grundlagen">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Grundlagen</span>
+        </a>
+        
+        <a href="#" class="nav-item" data-page="kommunikation">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"/>
+            </svg>
+            <span>Kommunikation</span>
+        </a>
+        
+        <a href="#" class="nav-item" data-page="moderation">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/>
+            </svg>
+            <span>Moderation</span>
+        </a>
+        
+        <a href="#" class="nav-item" data-page="sicherheit">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
+            </svg>
+            <span>Sicherheit</span>
+        </a>
+        
+        <a href="#" class="nav-item" data-page="recht">
+            <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L11 6.477V16h2a1 1 0 110 2H7a1 1 0 110-2h2V6.477L6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z"/>
+            </svg>
+            <span>Recht & Gültigkeit</span>
+        </a>
+    </nav>
+    
+    <div class="sidebar-footer">
+        <div class="version-info">
+            Version 2.0<br>
+            Stand: Februar 2026
+        </div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+    <!-- HEADER -->
+    <div class="content-header">
+        <div class="header-content">
+            <div class="header-top">
+                <div class="header-left">
+                    <h1>
+                        📚 Staff-Strafgesetzbuch (StGB)
+                    </h1>
+                    <div class="breadcrumb">
+                        <span>Emergency NeuMünster</span>
+                        <span class="separator">/</span>
+                        <span>Staff-Regelwerk</span>
+                        <span class="separator">/</span>
+                        <span>Version 2.0</span>
+                    </div>
                 </div>
-                <div>
-                    <h1>Staff Rules & Guidelines</h1>
-                    <p>Emergency NeuMünster Official Staff Handbook</p>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Gültig & Aktiv</span>
                 </div>
             </div>
+            <p class="header-description">
+                Dieses Regelwerk definiert die verbindlichen Verhaltensstandards für alle Staffmitglieder von Emergency NeuMünster. 
+                Jedes Mitglied ist verpflichtet, diese Regeln zu kennen, zu verstehen und einzuhalten. Bei Verstößen können disziplinarische 
+                Maßnahmen bis hin zur Entfernung aus dem Team erfolgen.
+            </p>
         </div>
-    </header>
+    </div>
 
-    <!-- Main Content -->
-    <main class="rules-content">
-        <div class="rules-container">
-            
-            <!-- Introduction -->
-            <section class="rule-section intro-section">
-                <div class="section-icon">📋</div>
-                <h2>Introduction</h2>
-                <p>Welcome to the Emergency NeuMünster staff team! This document outlines the rules, expectations, and guidelines that all staff members must follow. By accepting a staff position, you agree to uphold these standards and represent our community professionally.</p>
-            </section>
+    <!-- REGELWERK PAGE -->
+    <div class="page-content active" id="regelwerk">
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">35</div>
+                <div class="stat-label">Regelungen Insgesamt</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Kategorien</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Kritische Regeln</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2.0</div>
+                <div class="stat-label">Aktuelle Version</div>
+            </div>
+        </div>
 
-            <!-- General Conduct -->
-            <section class="rule-section">
-                <div class="section-number">01</div>
-                <h2>General Conduct</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">✓</div>
-                    <div class="rule-content">
-                        <h3>Professional Behavior</h3>
-                        <p>Maintain a professional and respectful demeanor at all times. Treat all players, staff members, and community members with dignity and courtesy.</p>
+        <!-- Category Filters -->
+        <div class="category-filters">
+            <button class="filter-btn active" data-filter="all">Alle Regeln</button>
+            <button class="filter-btn" data-filter="grundlagen">Grundlagen</button>
+            <button class="filter-btn" data-filter="kommunikation">Kommunikation</button>
+            <button class="filter-btn" data-filter="moderation">Moderation</button>
+            <button class="filter-btn" data-filter="sicherheit">Sicherheit</button>
+            <button class="filter-btn" data-filter="recht">Recht & Gültigkeit</button>
+        </div>
+
+        <!-- Rules Grid -->
+        <div class="rules-grid">
+            <!-- GRUNDLAGEN -->
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§1</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Professionalität & Auftreten</h2>
+                        <p class="rule-subtitle">Die Grundlage unserer Zusammenarbeit</p>
                     </div>
                 </div>
-
-                <div class="rule-item">
-                    <div class="rule-icon">✓</div>
-                    <div class="rule-content">
-                        <h3>No Abuse of Power</h3>
-                        <p>Staff powers and tools are provided to help maintain order and assist players. Using these tools for personal gain, harassment, or unfair advantages is strictly prohibited.</p>
+                <div class="rule-content">
+                    <p>
+                        Jedes Staffmitglied von Emergency NeuMünster ist zu jeder Zeit verpflichtet, professionell, sachlich 
+                        und respektvoll aufzutreten. Dies gilt unabhängig von der Situation, dem Gesprächspartner oder der 
+                        persönlichen Befindlichkeit. <strong>Professionalität ist nicht optional, sondern eine Grundvoraussetzung</strong> 
+                        für die Mitgliedschaft im Team.
+                    </p>
+                    <p>
+                        Emotionale Ausbrüche, provokante Äußerungen, unangemessene Reaktionen oder unprofessionelles Verhalten 
+                        sind strikt zu unterlassen. Auch in stressigen oder konfliktreichen Situationen muss die Fassung bewahrt werden. 
+                        Ein Staffmitglied repräsentiert das gesamte Projekt und muss daher stets besonnen handeln.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Konkrete Beispiele:</h4>
+                        <ul>
+                            <li>Ruhige und sachliche Kommunikation auch bei Provokationen</li>
+                            <li>Keine persönlichen Angriffe oder Beleidigungen in Diskussionen</li>
+                            <li>Respektvoller Umgang mit allen Community-Mitgliedern und Kollegen</li>
+                            <li>Konstruktive Kritik statt destruktiver Äußerungen</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Grundlage für alle weiteren Regeln</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">✓</div>
-                    <div class="rule-content">
-                        <h3>Communication</h3>
-                        <p>Use appropriate language in all communications. Profanity, hate speech, discrimination, and harassment will not be tolerated under any circumstances.</p>
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§2</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Vorbildfunktion</h2>
+                        <p class="rule-subtitle">Mit gutem Beispiel vorangehen</p>
                     </div>
                 </div>
-
-                <div class="rule-item">
-                    <div class="rule-icon">✓</div>
-                    <div class="rule-content">
-                        <h3>Confidentiality</h3>
-                        <p>Staff discussions, player reports, and internal matters must remain confidential. Do not share sensitive information with non-staff members or publicly.</p>
+                <div class="rule-content">
+                    <p>
+                        Als Staffmitglied trägst du eine <strong>besondere Verantwortung</strong> gegenüber der gesamten Community. 
+                        Dein Verhalten wird von anderen wahrgenommen und bewertet. Du repräsentierst Emergency NeuMünster sowohl 
+                        intern als auch öffentlich und bist damit ein Vorbild für alle Mitglieder.
+                    </p>
+                    <p>
+                        Das eigene Verhalten beeinflusst maßgeblich das Vertrauen der Community in das Staff-Team und das Projekt 
+                        als Ganzes. Vorbildliches Verhalten bedeutet nicht nur die Einhaltung von Regeln, sondern auch proaktives, 
+                        hilfsbereites und positives Auftreten. Fehlverhalten eines einzelnen Staffmitglieds kann das Image des 
+                        gesamten Teams nachhaltig schädigen.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Wichtig:</strong> Dein Verhalten außerhalb des Servers (z.B. in anderen Discord-Servern oder 
+                            auf Social Media) kann ebenfalls Auswirkungen auf deine Position im Staff-Team haben, wenn es dem Ansehen 
+                            von Emergency NeuMünster schadet.
+                        </div>
                     </div>
                 </div>
-            </section>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Reputationssicherung</span>
+                </div>
+            </div>
 
-            <!-- Activity Requirements -->
-            <section class="rule-section">
-                <div class="section-number">02</div>
-                <h2>Activity Requirements</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">⏰</div>
-                    <div class="rule-content">
-                        <h3>Minimum Activity</h3>
-                        <p>All staff members are expected to maintain regular activity on the server. Specific hour requirements may vary by rank and will be communicated by management.</p>
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§3</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Neutralität & Unvoreingenommenheit</h2>
+                        <p class="rule-subtitle">Objektive Entscheidungsfindung sicherstellen</p>
                     </div>
                 </div>
-
-                <div class="rule-item">
-                    <div class="rule-icon">⏰</div>
-                    <div class="rule-content">
-                        <h3>Leave of Absence (LOA)</h3>
-                        <p>If you need to be inactive for an extended period, submit a Leave of Absence request to management. LOAs must be approved in advance.</p>
+                <div class="rule-content">
+                    <p>
+                        Persönliche Meinungen, Freundschaften oder Abneigungen dürfen <strong>niemals</strong> Moderations-, 
+                        Support- oder andere dienstliche Entscheidungen beeinflussen. Jedes Staffmitglied muss in der Lage sein, 
+                        objektiv und unvoreingenommen zu handeln, unabhängig von persönlichen Beziehungen oder Gefühlen.
+                    </p>
+                    <p>
+                        Die Neutralität ist ein Grundpfeiler fairer Moderation und essentiell für das Vertrauen der Community. 
+                        Entscheidungen müssen ausschließlich auf Basis der geltenden Regeln und des konkreten Sachverhalts getroffen 
+                        werden. Bevorzugung von Freunden oder härteres Vorgehen gegen unbeliebte Personen ist inakzeptabel.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Praktische Anwendung:</h4>
+                        <ul>
+                            <li>Gleiche Regeln für alle – keine Ausnahmen für Freunde</li>
+                            <li>Keine strengeren Strafen aufgrund persönlicher Antipathie</li>
+                            <li>Bei Zweifeln: Zweite Meinung eines unbeteiligten Teammitglieds einholen</li>
+                            <li>Dokumentation aller Entscheidungen zur Nachvollziehbarkeit</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Fair Play Garantie</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">⏰</div>
-                    <div class="rule-content">
-                        <h3>Staff Meetings</h3>
-                        <p>Attendance at mandatory staff meetings is required unless you have an approved LOA. Notify management in advance if you cannot attend.</p>
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§4</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Aktivitätspflicht</h2>
+                        <p class="rule-subtitle">Regelmäßige Präsenz und Erreichbarkeit</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Moderation Guidelines -->
-            <section class="rule-section">
-                <div class="section-number">03</div>
-                <h2>Moderation Guidelines</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">⚖️</div>
-                    <div class="rule-content">
-                        <h3>Fair Enforcement</h3>
-                        <p>Apply all rules and punishments fairly and consistently. Do not show favoritism or bias toward any players or groups.</p>
+                <div class="rule-content">
+                    <p>
+                        Staffmitglieder müssen regelmäßig und verlässlich aktiv sein. Die Community und das Team verlassen sich 
+                        darauf, dass ausreichend Unterstützung verfügbar ist. <strong>Längere Abwesenheiten über 3 Tage</strong> 
+                        sind grundsätzlich im Voraus im internen Staff-Bereich zu melden.
+                    </p>
+                    <p>
+                        Eine Meldung muss folgende Informationen enthalten: Zeitraum der Abwesenheit, Grund (falls gewünscht) und 
+                        voraussichtliches Rückkehrdatum. Längere Inaktivität ohne Meldung gilt als schwere Pflichtverletzung und 
+                        kann zur Entfernung aus dem Team führen. In dringenden Notfällen ist eine nachträgliche Meldung akzeptabel.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Inaktivitätsregelung:</strong> Bei unentschuldigter Abwesenheit von mehr als 7 Tagen erfolgt 
+                            eine erste Verwarnung. Bei mehr als 14 Tagen ohne Rückmeldung kann die Staff-Position entzogen werden.
+                        </div>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Team-Zuverlässigkeit</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">⚖️</div>
-                    <div class="rule-content">
-                        <h3>Proper Documentation</h3>
-                        <p>Document all moderation actions including warnings, kicks, and bans with proper evidence and reasoning.</p>
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§5</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Teamwork & Kooperation</h2>
+                        <p class="rule-subtitle">Gemeinsam sind wir stärker</p>
                     </div>
                 </div>
-
-                <div class="rule-item">
-                    <div class="rule-icon">⚖️</div>
-                    <div class="rule-content">
-                        <h3>Escalation Protocol</h3>
-                        <p>If you encounter a situation you're unsure how to handle, escalate it to a higher-ranking staff member. Don't hesitate to ask for guidance.</p>
+                <div class="rule-content">
+                    <p>
+                        Das Staff-Team funktioniert nur durch <strong>effektive Zusammenarbeit</strong>. Jedes Mitglied muss bereit 
+                        sein, anderen zu helfen, Wissen zu teilen und gemeinsam an Lösungen zu arbeiten. Einzelkämpfertum und 
+                        Informationshoarding schaden dem gesamten Team.
+                    </p>
+                    <p>
+                        Bei komplexen Situationen oder Unsicherheiten ist es essentiell, sich mit Kollegen abzustimmen. Keine Frage 
+                        ist zu klein, um sie im Team zu besprechen. Erfahrene Mitglieder sollten aktiv Neulinge unterstützen und 
+                        ihr Wissen weitergeben. Konstruktives Feedback untereinander ist erwünscht und trägt zur Weiterentwicklung bei.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Teamwork in der Praxis:</h4>
+                        <ul>
+                            <li>Aktive Teilnahme an Team-Besprechungen und Diskussionen</li>
+                            <li>Unterstützung bei übergreifenden Aufgaben und Projekten</li>
+                            <li>Transparente Kommunikation über eigene Tätigkeiten</li>
+                            <li>Mentoring neuer Staff-Mitglieder</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Teamgeist fördern</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">⚖️</div>
-                    <div class="rule-content">
-                        <h3>Appeals Process</h3>
-                        <p>Respect the appeals process. If a punishment you issued is appealed, remain professional and provide all relevant information to the reviewing staff member.</p>
+            <!-- KOMMUNIKATION -->
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§6</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Kommunikationsstil</h2>
+                        <p class="rule-subtitle">Die Art und Weise macht den Unterschied</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Server Rules Knowledge -->
-            <section class="rule-section">
-                <div class="section-number">04</div>
-                <h2>Server Rules Knowledge</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">📚</div>
-                    <div class="rule-content">
-                        <h3>Know the Rules</h3>
-                        <p>All staff members must thoroughly understand and be able to explain server rules to players. Regular review of rule updates is required.</p>
+                <div class="rule-content">
+                    <p>
+                        Die gesamte Kommunikation erfolgt stets <strong>ruhig, respektvoll und lösungsorientiert</strong>. Dies gilt 
+                        gleichermaßen im Text-Chat, Voice-Chat und in direkten Nachrichten. Die Wortwahl muss professionell und 
+                        angemessen sein, unabhängig vom Kontext oder der emotionalen Situation.
+                    </p>
+                    <p>
+                        Lösungsorientierte Kommunikation bedeutet, dass Probleme konstruktiv angesprochen werden, ohne Schuldzuweisungen 
+                        oder unnötige Konfrontationen. Es geht darum, gemeinsam Wege zu finden, Situationen zu verbessern, statt 
+                        Probleme zu verschärfen. Aktives Zuhören und Empathie sind dabei ebenso wichtig wie klare Ausdrucksweise.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Dos and Don'ts:</h4>
+                        <ul>
+                            <li>✓ "Ich verstehe deinen Standpunkt, lass uns gemeinsam eine Lösung finden"</li>
+                            <li>✗ "Das ist doch völliger Unsinn, du hast keine Ahnung"</li>
+                            <li>✓ "Kannst du mir bitte erklären, wie du zu dieser Entscheidung gekommen bist?"</li>
+                            <li>✗ "Das ist einfach nur dumm und falsch"</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Kommunikationsgrundlage</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">📚</div>
-                    <div class="rule-content">
-                        <h3>Stay Updated</h3>
-                        <p>Monitor announcements and updates regularly. Staff members are expected to be aware of any changes to rules, procedures, or server mechanics.</p>
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§7</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Verbot von toxischem Verhalten</h2>
+                        <p class="rule-subtitle">Null-Toleranz für Negativität</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Chain of Command -->
-            <section class="rule-section">
-                <div class="section-number">05</div>
-                <h2>Chain of Command</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">👥</div>
-                    <div class="rule-content">
-                        <h3>Respect the Hierarchy</h3>
-                        <p>Follow the established chain of command. Report issues to your direct supervisor and respect decisions made by higher-ranking staff.</p>
+                <div class="rule-content">
+                    <p>
+                        Beleidigungen, Sarkasmus mit verletzender Absicht, bewusste Provokationen, Herabwürdigungen oder 
+                        passiv-aggressives Verhalten sind <strong>strikt untersagt</strong> und werden nicht toleriert. 
+                        Dies gilt für alle Kommunikationsformen und Kontexte.
+                    </p>
+                    <p>
+                        Toxisches Verhalten vergiftet die Atmosphäre im Team und in der Community. Es führt zu Konflikten, 
+                        schadet der Moral und treibt Menschen auseinander. Selbst vermeintlich harmlose Sticheleien oder 
+                        "Witze" können als verletzend empfunden werden und sind daher zu unterlassen. Im Zweifel gilt: 
+                        Wenn es auch nur ansatzweise toxisch wirken könnte, lass es bleiben.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Sofortige Konsequenzen:</strong> Toxisches Verhalten kann je nach Schwere zu sofortigen 
+                            disziplinarischen Maßnahmen führen, einschließlich temporärer Suspendierung oder Entfernung aus dem Team.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <h4>Formen toxischen Verhaltens:</h4>
+                        <ul>
+                            <li>Direkte Beleidigungen oder persönliche Angriffe</li>
+                            <li>Passiv-aggressive Kommentare ("Schon klar, du weißt es ja immer besser...")</li>
+                            <li>Öffentliches Bloßstellen von Kollegen</li>
+                            <li>Verbreitung negativer Stimmung oder Gerüchte</li>
+                            <li>Ignorieren oder Ausschließen von Teammitgliedern</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Null-Toleranz-Regel</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">👥</div>
-                    <div class="rule-content">
-                        <h3>Team Collaboration</h3>
-                        <p>Work cooperatively with other staff members. Disagreements should be resolved privately and professionally, never in front of players.</p>
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§8</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Voice-Chat Verhalten</h2>
+                        <p class="rule-subtitle">Professionell auch in der mündlichen Kommunikation</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Disciplinary Actions -->
-            <section class="rule-section warning-section">
-                <div class="section-number">06</div>
-                <h2>Disciplinary Actions</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">⚠️</div>
-                    <div class="rule-content">
-                        <h3>Violation Consequences</h3>
-                        <p>Violations of staff rules will result in disciplinary action including verbal warnings, written warnings, demotions, or removal from the staff team depending on severity.</p>
+                <div class="rule-content">
+                    <p>
+                        Alle Kommunikationsregeln gelten <strong>vollumfänglich auch im Voice-Chat</strong>. Die Tatsache, 
+                        dass man spricht statt schreibt, entbindet nicht von professionellem Verhalten. Lautstärke, Wortwahl, 
+                        Tonfall und allgemeines Verhalten müssen stets angemessen bleiben.
+                    </p>
+                    <p>
+                        Besondere Aufmerksamkeit gilt der Lautstärke: Schreien, übermäßig lautes Sprechen oder störende 
+                        Hintergrundgeräusche sind zu vermeiden. Die Audioqualität sollte klar und verständlich sein. Bei 
+                        technischen Problemen ist proaktiv darauf hinzuweisen und das Problem zu beheben. Andere Teilnehmer 
+                        dürfen nicht unterbrochen werden – respektvolles Zuhören ist essentiell.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Voice-Chat Etikette:</h4>
+                        <ul>
+                            <li>Angemessene Lautstärke – nicht zu laut, nicht zu leise</li>
+                            <li>Klare Aussprache und verständliche Kommunikation</li>
+                            <li>Push-to-Talk nutzen, wenn Hintergrundgeräusche unvermeidbar sind</li>
+                            <li>Andere aussprechen lassen, bevor man selbst spricht</li>
+                            <li>Keine privaten Gespräche während offizieller Besprechungen</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Voice-Professionalität</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">⚠️</div>
-                    <div class="rule-content">
-                        <h3>Zero Tolerance Offenses</h3>
-                        <p>Certain offenses including severe abuse of power, harassment, discrimination, leaking confidential information, or breaking server rules may result in immediate termination.</p>
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§9</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Aufnahmen & Datenschutz</h2>
+                        <p class="rule-subtitle">Schutz der Privatsphäre aller Beteiligten</p>
                     </div>
                 </div>
-            </section>
-
-            <!-- Additional Expectations -->
-            <section class="rule-section">
-                <div class="section-number">07</div>
-                <h2>Additional Expectations</h2>
-                
-                <div class="rule-item">
-                    <div class="rule-icon">🎯</div>
-                    <div class="rule-content">
-                        <h3>Positive Representation</h3>
-                        <p>As a staff member, you represent Emergency NeuMünster. Your actions both on and off the server reflect on the entire team.</p>
+                <div class="rule-content">
+                    <p>
+                        Aufnahmen von Gesprächen (Audio) oder Bildschirmen (Screen Recording) sind <strong>nur mit ausdrücklicher 
+                        Zustimmung aller Beteiligten</strong> erlaubt. Dies gilt für alle Formen der Aufzeichnung, ob für private 
+                        Zwecke, Dokumentation oder andere Gründe.
+                    </p>
+                    <p>
+                        Die Zustimmung muss aktiv eingeholt werden, bevor die Aufnahme beginnt. Ein "Okay" ist nicht ausreichend – 
+                        alle Teilnehmer müssen explizit verstehen, dass eine Aufnahme stattfindet und dem zustimmen. Die Aufnahme 
+                        ohne Einwilligung stellt einen schweren Verstoß gegen Datenschutzgesetze dar und kann rechtliche Konsequenzen 
+                        nach sich ziehen.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Rechtlicher Hinweis:</strong> Heimliche Aufnahmen verstoßen gegen deutsches Datenschutzrecht 
+                            (DSGVO, BDSG) und können strafrechtliche sowie zivilrechtliche Folgen haben. Emergency NeuMünster 
+                            behält sich vor, bei solchen Verstößen rechtliche Schritte einzuleiten.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <h4>Korrekte Vorgehensweise:</h4>
+                        <ul>
+                            <li>Vor Beginn: "Ich würde gerne dieses Gespräch aufzeichnen, ist das für alle okay?"</li>
+                            <li>Warten auf explizite Zustimmung von allen Beteiligten</li>
+                            <li>Bei Ablehnung: Keine Aufnahme durchführen</li>
+                            <li>Nach der Aufnahme: Aufzeichnung nur für vereinbarten Zweck nutzen</li>
+                        </ul>
                     </div>
                 </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">DSGVO-konform</span>
+                </div>
+            </div>
 
-                <div class="rule-item">
-                    <div class="rule-icon">🎯</div>
-                    <div class="rule-content">
-                        <h3>Player Assistance</h3>
-                        <p>Be helpful and patient when assisting players. Answer questions thoroughly and guide new players to help them enjoy the server.</p>
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§10</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Deeskalation & Konfliktlösung</h2>
+                        <p class="rule-subtitle">Ruhe bewahren in hitzigen Situationen</p>
                     </div>
                 </div>
-
-                <div class="rule-item">
-                    <div class="rule-icon">🎯</div>
-                    <div class="rule-content">
-                        <h3>Continuous Improvement</h3>
-                        <p>Actively seek to improve your skills and knowledge. Participate in training sessions and be open to constructive feedback.</p>
+                <div class="rule-content">
+                    <p>
+                        In Konfliktsituationen ist es die primäre Aufgabe von Staffmitgliedern, <strong>deeskalierend zu wirken</strong> 
+                        und Situationen zu beruhigen, nicht sie zu verschärfen. Dies erfordert emotionale Kontrolle, Empathie und 
+                        professionelles Auftreten.
+                    </p>
+                    <p>
+                        Deeskalation bedeutet, die Emotionen aus der Situation zu nehmen, sachlich zu bleiben und beiden Seiten 
+                        zuzuhören. Es geht nicht darum, Recht zu haben, sondern eine Lösung zu finden. Wenn ein Staffmitglied selbst 
+                        emotional involviert ist, sollte ein anderes, unbeteiligtes Teammitglied die Situation übernehmen.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Deeskalationstechniken:</h4>
+                        <ul>
+                            <li>Ruhiger, gleichmäßiger Tonfall verwenden</li>
+                            <li>Aktiv zuhören und Verständnis zeigen</li>
+                            <li>Emotionen der Beteiligten validieren ("Ich verstehe, dass du frustriert bist")</li>
+                            <li>Fokus auf Lösungen lenken statt auf Probleme</li>
+                            <li>Bei Bedarf: Pause einlegen und später weiter diskutieren</li>
+                        </ul>
                     </div>
                 </div>
-            </section>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Konfliktmanagement</span>
+                </div>
+            </div>
 
-            <!-- Closing -->
-            <section class="rule-section conclusion-section">
-                <div class="section-icon">🤝</div>
-                <h2>Acknowledgment</h2>
-                <p>By serving as a staff member for Emergency NeuMünster, you acknowledge that you have read, understood, and agree to follow all rules and guidelines outlined in this document. Thank you for your dedication to making our community a better place!</p>
-                <p class="signature-line">Last Updated: February 2026</p>
-            </section>
+            <!-- MODERATION -->
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§11</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Verbot von Machtmissbrauch</h2>
+                        <p class="rule-subtitle">Verantwortungsvoller Umgang mit Befugnissen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Staffrechte und -befugnisse dürfen <strong>ausschließlich für serverbezogene Zwecke</strong> genutzt werden. 
+                        Jede private, emotionale oder anderweitig missbräuchliche Nutzung stellt schweren Machtmissbrauch dar und 
+                        führt zur sofortigen Entfernung aus dem Team.
+                    </p>
+                    <p>
+                        Machtmissbrauch umfasst unter anderem: Bans oder Kicks aus persönlichen Gründen, Vergabe von Rollen an 
+                        Freunde ohne Berechtigung, Einsicht in private Nachrichten ohne triftigen Grund, Manipulation von Logs 
+                        oder anderen Daten, sowie die Nutzung von Berechtigungen zur persönlichen Bereicherung oder Bevorzugung.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Sofortiger Ausschluss:</strong> Machtmissbrauch wird mit sofortiger Entfernung aus dem Staff-Team 
+                            geahndet, ohne Vorwarnung. In schweren Fällen behält sich Emergency NeuMünster weitere Maßnahmen vor.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <h4>Beispiele für Machtmissbrauch:</h4>
+                        <ul>
+                            <li>Einen User bannen, weil er persönlich unsympathisch ist</li>
+                            <li>Freunden unangemessene Berechtigungen oder Rollen geben</li>
+                            <li>Private Nachrichten ohne begründeten Moderations-Anlass lesen</li>
+                            <li>Server-Ressourcen für private Projekte nutzen</li>
+                            <li>Strafen absichtlich härter oder milder ausfallen lassen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Vertrauensmissbrauch</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§12</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Begründungspflicht</h2>
+                        <p class="rule-subtitle">Transparenz in der Entscheidungsfindung</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Jede Moderationsmaßnahme muss <strong>sachlich begründet und nachvollziehbar dokumentiert</strong> werden. 
+                        Dies dient der Transparenz, ermöglicht die Überprüfung von Entscheidungen und schützt sowohl das Team 
+                        als auch die betroffenen Personen.
+                    </p>
+                    <p>
+                        Eine ordnungsgemäße Begründung enthält: den konkreten Regelverstoß, die Grundlage der Entscheidung 
+                        (welche Regel wurde verletzt), Beweise oder Hinweise (Screenshots, Logs, Zeugenaussagen), die Art der 
+                        Maßnahme und deren Dauer. Vage Begründungen wie "unangemessenes Verhalten" sind nicht ausreichend.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Korrekte Dokumentation:</h4>
+                        <ul>
+                            <li>User-ID und Name des betroffenen Mitglieds</li>
+                            <li>Datum und Uhrzeit des Vorfalls</li>
+                            <li>Beschreibung des Regelverstoßes mit Referenz zur verletzten Regel</li>
+                            <li>Getroffene Maßnahme (Verwarnung, Timeout, Kick, Ban) und Dauer</li>
+                            <li>Name des handelnden Staffmitglieds</li>
+                            <li>Relevante Beweise (Screenshots, Message-IDs, Logs)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Dokumentationspflicht</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§13</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Umfassende Dokumentation</h2>
+                        <p class="rule-subtitle">Vollständige Aufzeichnung aller Vorfälle</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Schwere Vorfälle wie Bans, Eskalationen, ernsthafte Konflikte oder Verdachtsfälle auf Regelumgehung 
+                        sind <strong>vollständig zu dokumentieren und intern zu sichern</strong>. Dies schafft eine verlässliche 
+                        Grundlage für spätere Überprüfungen und schützt das Team vor ungerechtfertigten Vorwürfen.
+                    </p>
+                    <p>
+                        Die Dokumentation sollte zeitnah erfolgen, solange alle Details noch frisch im Gedächtnis sind. Sie muss 
+                        so detailliert sein, dass auch unbeteiligte Personen den Vorfall nachvollziehen können. Screenshots von 
+                        relevanten Nachrichten, Chatverlauf-Exports und andere Beweise sind beizufügen. Die Dokumentation erfolgt 
+                        im dafür vorgesehenen internen System.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Datenschutz beachten:</strong> Dokumentationen dürfen ausschließlich intern verwendet werden 
+                            und sind vertraulich zu behandeln. Eine Weitergabe an Unbefugte ist untersagt.
+                        </div>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Beweissicherung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§14</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Interessenkonflikte vermeiden</h2>
+                        <p class="rule-subtitle">Befangenheit erkennen und handeln</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Staffmitglieder dürfen <strong>keine Maßnahmen in Fällen treffen, in denen sie persönlich involviert sind</strong>. 
+                        Dies umfasst Situationen, in denen das Staffmitglied selbst beteiligt war, persönliche Beziehungen zu den 
+                        Beteiligten hat oder aus anderen Gründen nicht objektiv sein kann.
+                    </p>
+                    <p>
+                        Bei Befangenheit ist umgehend ein anderes Staffmitglied zu informieren, das den Fall übernimmt. Es ist keine 
+                        Schwäche, Befangenheit einzugestehen – im Gegenteil, es zeugt von Professionalität und Integrität. Die 
+                        Neutralität der Moderation hat immer Vorrang vor persönlichem Stolz.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Situationen mit Interessenkonflikt:</h4>
+                        <ul>
+                            <li>Ein Streit, an dem man selbst beteiligt war</li>
+                            <li>Regelverstoß eines engen Freundes oder Familienmitglieds</li>
+                            <li>Beschwerden gegen eine Person, mit der man privat Konflikte hat</li>
+                            <li>Situationen, die eigene emotionale Reaktionen hervorrufen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Objektivität wahren</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§15</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Verhältnismäßigkeit der Maßnahmen</h2>
+                        <p class="rule-subtitle">Angemessene Reaktionen auf Regelverstöße</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Moderationsmaßnahmen müssen <strong>verhältnismäßig</strong> zum Verstoß sein. Ein permanenter Ban ist 
+                        nicht die richtige Reaktion auf einen ersten, kleinen Regelverstoß. Umgekehrt darf schweres Fehlverhalten 
+                        nicht mit einer milden Verwarnung abgetan werden.
+                    </p>
+                    <p>
+                        Bei der Entscheidung über Maßnahmen sind folgende Faktoren zu berücksichtigen: Schwere des Verstoßes, 
+                        Häufigkeit (Ersttäter vs. Wiederholungstäter), Vorsatz oder Versehen, Einsicht und Reue des Betroffenen, 
+                        sowie eventuelle mildernde oder erschwerende Umstände. Im Zweifel gilt: Lieber eine Stufe milder beginnen 
+                        und bei Wiederholung verschärfen.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Eskalationsstufen (Richtlinie):</h4>
+                        <ul>
+                            <li><strong>Stufe 1:</strong> Freundliche Ermahnung / Hinweis auf Regeln</li>
+                            <li><strong>Stufe 2:</strong> Offizielle Verwarnung mit Dokumentation</li>
+                            <li><strong>Stufe 3:</strong> Timeout (1-24 Stunden)</li>
+                            <li><strong>Stufe 4:</strong> Temporärer Ban (1-7 Tage)</li>
+                            <li><strong>Stufe 5:</strong> Permanenter Ban (nur bei schweren/wiederholten Verstößen)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Fair & Angemessen</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§16</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Supportpflicht</h2>
+                        <p class="rule-subtitle">Hilfsbereitschaft als Kernelement</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Supportanfragen sind <strong>gewissenhaft und zeitnah zu bearbeiten</strong>, sofern die Kapazitäten vorhanden 
+                        sind. Support ist einer der Hauptgründe für die Existenz des Staff-Teams und darf nicht vernachlässigt werden.
+                    </p>
+                    <p>
+                        "Zeitnah" bedeutet in der Regel innerhalb von 24 Stunden, bei dringenden Anliegen schneller. Wenn man selbst 
+                        keine Zeit hat, sollte die Anfrage an ein anderes Teammitglied weitergeleitet werden. Supportanfragen zu 
+                        ignorieren oder abzuwimmeln ist inakzeptabel. Auch wenn die Antwort "Das kann ich leider nicht ändern" lautet, 
+                        verdienen User eine höfliche und hilfreiche Rückmeldung.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Guter Support umfasst:</h4>
+                        <ul>
+                            <li>Zeitnahe Reaktion auf Anfragen</li>
+                            <li>Vollständige und verständliche Antworten</li>
+                            <li>Nachfragen, ob das Problem gelöst wurde</li>
+                            <li>Weiterleitung an spezialisierte Kollegen bei Bedarf</li>
+                            <li>Freundlicher Ton, auch bei wiederholten oder einfachen Fragen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Service-Orientierung</span>
+                </div>
+            </div>
+
+            <!-- SICHERHEIT -->
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§17</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Absolute Vertraulichkeit</h2>
+                        <p class="rule-subtitle">Interna bleiben intern</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Interne Informationen, Logs, Tools, Gespräche, Entscheidungsprozesse oder andere vertrauliche Inhalte dürfen 
+                        <strong>unter keinen Umständen an Außenstehende weitergegeben werden</strong>. Dies gilt auch nach dem 
+                        Ausscheiden aus dem Team.
+                    </p>
+                    <p>
+                        Vertraulichkeit ist die Grundlage des Vertrauens innerhalb des Teams. Ein Leak kann immensen Schaden anrichten, 
+                        das Vertrauen der Community zerstören und rechtliche Konsequenzen nach sich ziehen. Selbst scheinbar harmlose 
+                        Informationen können in falschen Händen problematisch werden. Im Zweifel gilt: Lieber einmal zu viel Vorsicht 
+                        walten lassen.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Schwere Konsequenzen:</strong> Leaks führen zur sofortigen Entfernung aus dem Team und können 
+                            rechtliche Schritte nach sich ziehen, einschließlich Schadensersatzforderungen.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <h4>Vertrauliche Informationen umfassen:</h4>
+                        <ul>
+                            <li>Interne Diskussionen und Entscheidungsprozesse</li>
+                            <li>Moderationslogs und Dokumentationen</li>
+                            <li>Geplante Updates, Features oder Änderungen vor Ankündigung</li>
+                            <li>Personenbezogene Daten von Usern oder Staffmitgliedern</li>
+                            <li>Technische Details zu Sicherheitssystemen</li>
+                            <li>Finanzielle Informationen des Projekts</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Geheimhaltung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§18</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Umgang mit Leaks</h2>
+                        <p class="rule-subtitle">Sofortige Meldung bei Verdacht</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Jeder <strong>Verdacht oder Nachweis eines Leaks</strong> ist unverzüglich der Projektleitung zu melden. 
+                        Dies gilt auch, wenn man selbst nicht sicher ist oder es sich nur um Gerüchte handelt. Lieber einmal zu 
+                        viel melden als zu wenig.
+                    </p>
+                    <p>
+                        Die Meldung sollte folgende Informationen enthalten: Was wurde geleakt oder steht im Verdacht? Wer könnte 
+                        beteiligt sein (falls bekannt)? Wo wurde die Information gefunden? Wann wurde der Leak bemerkt? Die Projektleitung 
+                        wird dann umgehend Maßnahmen ergreifen. Es ist wichtig, selbst keine weiteren Nachforschungen anzustellen, 
+                        da dies die Situation verschlimmern könnte.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Verdachtsmomente für Leaks:</h4>
+                        <ul>
+                            <li>Interne Informationen tauchen in öffentlichen Chats auf</li>
+                            <li>Außenstehende wissen von ungekündigten Features</li>
+                            <li>Screenshots interner Channels werden geteilt</li>
+                            <li>Details über Moderationsentscheidungen sind öffentlich bekannt</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Schadensbegrenzung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§19</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">DSGVO & Datenschutz</h2>
+                        <p class="rule-subtitle">Gesetzeskonforme Datenverarbeitung</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Personenbezogene Daten sind <strong>vertraulich zu behandeln und gemäß geltender Datenschutzgesetze</strong> 
+                        (insbesondere DSGVO, BDSG) zu schützen. Dies ist nicht nur eine interne Regel, sondern gesetzliche Pflicht.
+                    </p>
+                    <p>
+                        Personenbezogene Daten umfassen alle Informationen, die sich auf eine identifizierte oder identifizierbare 
+                        Person beziehen: Discord-IDs, Nutzernamen, IP-Adressen, E-Mail-Adressen, Chatverläufe, Voice-Chat-Aufnahmen, 
+                        und vieles mehr. Der Zugriff auf solche Daten ist nur erlaubt, wenn es für die Erfüllung der Staff-Aufgaben 
+                        notwendig ist. Daten dürfen nur so lange gespeichert werden, wie es erforderlich ist.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Rechtliche Verpflichtung:</strong> Verstöße gegen Datenschutzgesetze können hohe Bußgelder 
+                            (bis zu 20 Millionen Euro oder 4% des Jahresumsatzes) nach sich ziehen. Zudem drohen persönliche 
+                            Haftungsrisiken.
+                        </div>
+                    </div>
+                    
+                    <div class="rule-examples">
+                        <h4>Datenschutz-Grundsätze:</h4>
+                        <ul>
+                            <li>Datenminimierung: Nur notwendige Daten erheben</li>
+                            <li>Zweckbindung: Daten nur für den vorgesehenen Zweck nutzen</li>
+                            <li>Speicherbegrenzung: Daten löschen, wenn nicht mehr benötigt</li>
+                            <li>Integrität und Vertraulichkeit: Sichere Aufbewahrung</li>
+                            <li>Keine Weitergabe an Dritte ohne Rechtsgrundlage</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">DSGVO-Compliance</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§20</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Account-Sicherheit</h2>
+                        <p class="rule-subtitle">Schutz der eigenen Zugangsdaten</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Jedes Staffmitglied ist für die <strong>Sicherheit des eigenen Accounts</strong> verantwortlich. Dies umfasst 
+                        die Verwendung starker, einzigartiger Passwörter, die Aktivierung von Zwei-Faktor-Authentifizierung (2FA), 
+                        und den Schutz vor Phishing und anderen Angriffen.
+                    </p>
+                    <p>
+                        Ein kompromittierter Staff-Account kann enormen Schaden anrichten. Angreifer könnten damit User bannen, 
+                        Daten stehlen, Chaos verursachen oder das gesamte Projekt gefährden. Daher ist Account-Sicherheit absolute 
+                        Priorität. Passwörter dürfen niemals mit anderen geteilt werden, auch nicht mit anderen Staffmitgliedern. 
+                        Verdächtige Aktivitäten sind sofort zu melden.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Sicherheitsmaßnahmen:</h4>
+                        <ul>
+                            <li>Starkes, einzigartiges Passwort für Discord (mindestens 16 Zeichen)</li>
+                            <li>Zwei-Faktor-Authentifizierung (2FA) ist PFLICHT für alle Staffmitglieder</li>
+                            <li>Passwort-Manager verwenden (z.B. Bitwarden, 1Password)</li>
+                            <li>Regelmäßige Überprüfung aktiver Sitzungen</li>
+                            <li>Vorsicht bei Links und Dateianhängen</li>
+                            <li>Niemals Passwörter oder Backup-Codes teilen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Zugangssicherung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§21</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Notfallrechte</h2>
+                        <p class="rule-subtitle">Sonderrechte nur in echten Notfällen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Sonderrechte und Notfallbefugnisse dürfen <strong>nur bei akuter Gefahr</strong> für den Server, die Nutzer 
+                        oder das Projekt eingesetzt werden. Was eine "akute Gefahr" darstellt, ist klar definiert und lässt keinen 
+                        Interpretationsspielraum zu.
+                    </p>
+                    <p>
+                        Notfallsituationen umfassen: Massiver Raid-Angriff, Sicherheitsverletzungen mit aktiver Bedrohung, 
+                        Bot-Kompromittierung, massenhaftes Spamming oder Flooding, Verbreitung illegaler Inhalte, oder technische 
+                        Notfälle, die sofortiges Handeln erfordern. Normale Moderationsaufgaben fallen NICHT unter Notfallrechte.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Sofortige Dokumentation erforderlich:</strong> Jeder Einsatz von Notfallrechten muss innerhalb 
+                            von 1 Stunde vollständig dokumentiert und der Projektleitung gemeldet werden.
+                        </div>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Emergency-Protokoll</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§22</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Verbot der Regelumgehung</h2>
+                        <p class="rule-subtitle">Grauzonen sind keine Freiräume</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Das bewusste Ausnutzen von Grauzonen, Schlupflöchern oder technischen Lücken gilt als <strong>schwerer 
+                        Regelverstoß</strong>. Es wird erwartet, dass Staffmitglieder sich an den Geist der Regeln halten, nicht 
+                        nur an deren Wortlaut.
+                    </p>
+                    <p>
+                        "Technisch gesehen habe ich nichts falsch gemacht" ist keine gültige Verteidigung. Wenn eine Handlung 
+                        offensichtlich gegen die Intentionen des Regelwerks verstößt, auch wenn sie nicht explizit verboten ist, 
+                        stellt sie dennoch einen Verstoß dar. Bei Unsicherheit über die Zulässigkeit einer Handlung sollte vorher 
+                        nachgefragt werden.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Beispiele für Regelumgehung:</h4>
+                        <ul>
+                            <li>"Ich habe niemanden beleidigt, nur stark kritisiert" (aber in beleidigendem Ton)</li>
+                            <li>Nutzung von Schlupflöchern in Bot-Befehlen für nicht vorgesehene Zwecke</li>
+                            <li>Formell korrekte, aber offensichtlich böswillige Moderationsentscheidungen</li>
+                            <li>"Das steht nicht explizit in den Regeln" als Ausrede für fragwürdiges Verhalten</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Regelintegrität</span>
+                </div>
+            </div>
+
+            <!-- RECHT & GÜLTIGKEIT -->
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§23</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Disziplinarmaßnahmen</h2>
+                        <p class="rule-subtitle">Konsequenzen bei Regelverstößen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Bei Verstößen gegen dieses Regelwerk können <strong>verschiedene Disziplinarmaßnahmen</strong> ergriffen werden, 
+                        abhängig von Schwere, Häufigkeit und Kontext des Verstoßes. Die Projektleitung behält sich das Recht vor, 
+                        im Einzelfall zu entscheiden.
+                    </p>
+                    <p>
+                        Mögliche Maßnahmen umfassen (nicht abschließend): Mündliche oder schriftliche Verwarnung, Temporäre Suspendierung 
+                        von Staffrechten (1-30 Tage), Degradierung zu einer niedrigeren Staff-Position, Permanente Entfernung aus dem 
+                        Staff-Team, In schweren Fällen: Rechtliche Schritte. Die Entscheidung wird dokumentiert und dem Betroffenen 
+                        mitgeteilt.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Schweregrad-Kategorien:</h4>
+                        <ul>
+                            <li><strong>Leicht:</strong> Kleine Fehler ohne böse Absicht → Verwarnung</li>
+                            <li><strong>Mittel:</strong> Wiederholte kleinere oder einzelne mittlere Verstöße → Suspendierung</li>
+                            <li><strong>Schwer:</strong> Gravierende Einzelverstöße → Degradierung oder Entfernung</li>
+                            <li><strong>Kritisch:</strong> Machtmissbrauch, Leaks, illegale Aktivitäten → Sofortige Entfernung + ggf. rechtliche Schritte</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Durchsetzung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§24</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Rechtliche Maßnahmen</h2>
+                        <p class="rule-subtitle">Rechtliche Konsequenzen bei schweren Verstößen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Bei besonders <strong>schweren Verstößen</strong> wie Leaks vertraulicher Informationen, Aufnahmen ohne 
+                        Zustimmung, vorsätzlicher Rufschädigung, Sabotage, Datendiebstahl oder anderen strafbaren Handlungen 
+                        behält sich Emergency NeuMünster das Recht vor, rechtliche Schritte einzuleiten.
+                    </p>
+                    <p>
+                        Dies kann umfassen: Zivilrechtliche Ansprüche (Unterlassungserklärungen, Schadensersatz), Strafanzeigen 
+                        bei relevanten Straftatbeständen, Eintragung in interne Blacklists mit Weitergabe an befreundete Projekte, 
+                        sowie öffentliche Statements bei besonders schweren Fällen. Diese Maßnahmen werden nicht leichtfertig 
+                        ergriffen, dienen aber dem Schutz des Projekts und aller Beteiligten.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Ernsthafte Konsequenzen:</strong> Rechtliche Verfahren können zu erheblichen finanziellen 
+                            Belastungen, Vorstrafen und langfristigen Konsequenzen führen. Im Zweifel: Finger weg von grenzwertigen 
+                            Aktionen.
+                        </div>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge critical">Kritisch</span>
+                    <span class="rule-reference">Rechtlicher Schutz</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§25</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Unmittelbare Gültigkeit</h2>
+                        <p class="rule-subtitle">Sofortige Wirksamkeit ab Veröffentlichung</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Dieses Regelwerk tritt <strong>mit Veröffentlichung sofort in Kraft</strong> und ist für alle aktuellen und 
+                        zukünftigen Staffmitglieder bindend. Unwissenheit schützt nicht vor Konsequenzen.
+                    </p>
+                    <p>
+                        Mit der Annahme einer Staff-Position bestätigt jedes Mitglied automatisch, dieses Regelwerk gelesen, verstanden 
+                        und akzeptiert zu haben. Neue Mitglieder erhalten eine Einarbeitungsphase, in der bei Verstößen zunächst 
+                        aufklärend reagiert wird – dies entbindet jedoch nicht von der Verantwortung, sich eigenständig zu informieren.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Rechtskraft</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§26</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Änderungen & Updates</h2>
+                        <p class="rule-subtitle">Dynamische Anpassung an neue Anforderungen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Änderungen und Updates an diesem Regelwerk treten <strong>sofort mit Veröffentlichung in Kraft</strong>. 
+                        Alle Staffmitglieder sind verpflichtet, sich eigenständig und regelmäßig über Änderungen zu informieren.
+                    </p>
+                    <p>
+                        Wesentliche Änderungen werden im internen Staff-Bereich angekündigt und zur Kenntnisnahme bereitgestellt. 
+                        Dennoch liegt die Verantwortung bei jedem einzelnen Mitglied, sich auf dem Laufenden zu halten. Es wird 
+                        empfohlen, dieses Regelwerk mindestens einmal pro Quartal vollständig zu lesen, um Änderungen nicht zu 
+                        verpassen.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Versionsverwaltung:</h4>
+                        <ul>
+                            <li>Aktuelle Version ist stets im Header des Dokuments ersichtlich</li>
+                            <li>Changelog wird bei signifikanten Änderungen bereitgestellt</li>
+                            <li>Alte Versionen werden archiviert für Referenzzwecke</li>
+                            <li>Bei Updates erfolgt Benachrichtigung im Staff-Channel</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Aktualität</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§27</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Salvatorische Klausel</h2>
+                        <p class="rule-subtitle">Rechtliche Absicherung bei Teilunwirksamkeit</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Sollten einzelne Regelungen dieses Regelwerks <strong>unwirksam oder undurchsetzbar</strong> sein oder werden, 
+                        bleibt die Wirksamkeit der übrigen Regelungen hiervon unberührt. An die Stelle der unwirksamen Regelung tritt 
+                        eine Regelung, die dem Sinn und Zweck der unwirksamen Regelung möglichst nahekommt.
+                    </p>
+                    <p>
+                        Diese Klausel stellt sicher, dass das Regelwerk auch dann weiterhin gilt, wenn einzelne Teile aus rechtlichen 
+                        oder anderen Gründen nicht anwendbar sind. Die Projektleitung wird in solchen Fällen zeitnah eine Überarbeitung 
+                        vornehmen, um Klarheit herzustellen.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge low">Niedrig</span>
+                    <span class="rule-reference">Rechtsschutz</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§28</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Auslegung & Interpretation</h2>
+                        <p class="rule-subtitle">Geist des Regelwerks über Wortlaut</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Dieses Regelwerk ist nach <strong>Sinn und Zweck</strong> auszulegen. Bei Unklarheiten oder Interpretations-
+                        bedarf entscheidet die Projektleitung verbindlich. Der Geist der Regeln steht über dem reinen Wortlaut.
+                    </p>
+                    <p>
+                        Es ist nicht möglich, jede denkbare Situation explizit zu regeln. Daher wird von allen Staffmitgliedern 
+                        erwartet, dass sie die zugrundeliegenden Prinzipien verstehen und auch in nicht explizit geregelten Fällen 
+                        angemessen handeln. Bei Zweifeln sollte immer Rücksprache gehalten werden.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Auslegungshoheit</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§29</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Ausnahmen & Sonderfälle</h2>
+                        <p class="rule-subtitle">Individuelle Entscheidungen bei besonderen Umständen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        In begründeten <strong>Ausnahmefällen</strong> kann die Projektleitung von einzelnen Regeln abweichen oder 
+                        Sonderregelungen treffen. Dies erfolgt nur nach sorgfältiger Prüfung und unter Dokumentation der Gründe.
+                    </p>
+                    <p>
+                        Ausnahmen sind keine Willkür, sondern dienen der Gerechtigkeit in besonderen Situationen. Sie werden transparent 
+                        kommuniziert und begründet. Staffmitglieder können keine Ausnahmen für sich selbst beanspruchen, sondern nur 
+                        beantragen. Die Entscheidung liegt ausschließlich bei der Projektleitung.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge low">Niedrig</span>
+                    <span class="rule-reference">Einzelfallentscheidung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§30</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Beschwerdemöglichkeiten</h2>
+                        <p class="rule-subtitle">Recht auf faire Anhörung</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Jedes Staffmitglied hat das <strong>Recht auf Anhörung</strong> bei Beschwerden oder disziplinarischen Maßnahmen. 
+                        Entscheidungen können bei der Projektleitung angefochten werden, wenn sie als unfair oder unverhältnismäßig 
+                        empfunden werden.
+                    </p>
+                    <p>
+                        Beschwerden sollten sachlich, zeitnah und schriftlich eingereicht werden. Sie müssen konkrete Gründe enthalten 
+                        und darlegen, warum die Entscheidung als problematisch angesehen wird. Die Projektleitung wird jeden Fall 
+                        erneut prüfen und zu einer finalen Entscheidung kommen. Diese ist dann endgültig.
+                    </p>
+                    
+                    <div class="rule-examples">
+                        <h4>Beschwerdeprozess:</h4>
+                        <ul>
+                            <li>Schriftliche Einreichung innerhalb von 7 Tagen nach der Entscheidung</li>
+                            <li>Sachliche Darstellung des Sachverhalts und der Kritikpunkte</li>
+                            <li>Optional: Vorschlag einer alternativen Lösung</li>
+                            <li>Überprüfung durch die Projektleitung innerhalb von 14 Tagen</li>
+                            <li>Finale Entscheidung wird mitgeteilt und begründet</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Rechtssicherheit</span>
+                </div>
+            </div>
+
+            <!-- Additional Rules for Completeness -->
+            <div class="rule-card" data-category="grundlagen">
+                <div class="rule-header">
+                    <div class="rule-number">§31</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category grundlagen">Grundlagen</span>
+                        <h2 class="rule-title">Weiterbildung & Entwicklung</h2>
+                        <p class="rule-subtitle">Kontinuierliche Verbesserung fördern</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Staffmitglieder werden ermutigt, sich <strong>kontinuierlich weiterzubilden</strong> und ihre Fähigkeiten zu 
+                        verbessern. Dies umfasst das Lernen über neue Discord-Features, Moderationstechniken, Kommunikationsstrategien 
+                        und technische Skills.
+                    </p>
+                    <p>
+                        Emergency NeuMünster bietet regelmäßig interne Schulungen und Workshops an. Die Teilnahme ist freiwillig, 
+                        aber stark empfohlen. Zudem sollten Staffmitglieder aktiv Feedback von Kollegen einholen und aus Fehlern 
+                        lernen. Persönliche Entwicklung kommt dem gesamten Team zugute.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge low">Niedrig</span>
+                    <span class="rule-reference">Skill-Entwicklung</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="kommunikation">
+                <div class="rule-header">
+                    <div class="rule-number">§32</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category kommunikation">Kommunikation</span>
+                        <h2 class="rule-title">Transparenz gegenüber der Community</h2>
+                        <p class="rule-subtitle">Offene und ehrliche Kommunikation</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Die Kommunikation mit der Community sollte <strong>transparent und ehrlich</strong> erfolgen. Wenn Fehler 
+                        gemacht wurden, ist es besser, diese offen zuzugeben und zu erklären, wie sie behoben werden, anstatt sie 
+                        zu vertuschen.
+                    </p>
+                    <p>
+                        Transparenz schafft Vertrauen. Natürlich gibt es Grenzen – interne Angelegenheiten, vertrauliche Informationen 
+                        und laufende Ermittlungen bleiben intern. Aber bei öffentlich relevanten Themen sollte die Community 
+                        angemessen informiert werden. Ehrlichkeit, auch wenn sie unbequem ist, wird langfristig geschätzt.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge medium">Mittel</span>
+                    <span class="rule-reference">Community Trust</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="moderation">
+                <div class="rule-header">
+                    <div class="rule-number">§33</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category moderation">Moderation</span>
+                        <h2 class="rule-title">Konsistenz in Entscheidungen</h2>
+                        <p class="rule-subtitle">Gleiche Fälle, gleiche Behandlung</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Moderationsentscheidungen müssen <strong>konsistent</strong> sein. Ähnliche Regelverstöße sollten ähnliche 
+                        Konsequenzen nach sich ziehen, unabhängig davon, wer die Entscheidung trifft oder wann sie getroffen wird.
+                    </p>
+                    <p>
+                        Inkonsistenz führt zu Unverständnis und dem Gefühl unfairer Behandlung. Um Konsistenz zu gewährleisten, 
+                        sollten Staffmitglieder sich an Präzedenzfällen orientieren und bei Unsicherheit Rücksprache mit Kollegen 
+                        halten. Abweichungen von etablierten Standards müssen besonders gut begründet werden.
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Einheitlichkeit</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="sicherheit">
+                <div class="rule-header">
+                    <div class="rule-number">§34</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category sicherheit">Sicherheit</span>
+                        <h2 class="rule-title">Umgang mit sensiblen Themen</h2>
+                        <p class="rule-subtitle">Verantwortungsvoller Umgang mit ernsten Situationen</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Bei <strong>sensiblen Themen</strong> wie Suizidgedanken, schweren persönlichen Krisen, illegalen Aktivitäten 
+                        oder Bedrohungen ist besondere Umsicht geboten. Staffmitglieder sind keine Therapeuten oder Polizisten, aber 
+                        können erste Hilfe leisten.
+                    </p>
+                    <p>
+                        Im Umgang mit solchen Situationen gilt: Ruhe bewahren, einfühlsam reagieren, professionelle Hilfe empfehlen 
+                        (z.B. Telefonseelsorge, Polizei), und den Fall intern dokumentieren. Niemals sollte bagatellisiert oder 
+                        unverantwortlich reagiert werden. Bei akuter Gefahr für Leib und Leben: Sofort Notdienste einschalten.
+                    </p>
+                    
+                    <div class="rule-warning">
+                        <span class="warning-icon">⚠️</span>
+                        <div class="warning-text">
+                            <strong>Wichtige Kontakte:</strong> Telefonseelsorge Deutschland: 0800 111 0 111 oder 0800 111 0 222 
+                            (kostenlos, 24/7). Bei akuter Gefahr: Notruf 110 (Polizei) oder 112 (Rettungsdienst).
+                        </div>
+                    </div>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge high">Hoch</span>
+                    <span class="rule-reference">Krisenmanagement</span>
+                </div>
+            </div>
+
+            <div class="rule-card" data-category="recht">
+                <div class="rule-header">
+                    <div class="rule-number">§35</div>
+                    <div class="rule-title-section">
+                        <span class="rule-category recht">Recht & Gültigkeit</span>
+                        <h2 class="rule-title">Schlussbestimmungen</h2>
+                        <p class="rule-subtitle">Abschließende Hinweise und Dank</p>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <p>
+                        Dieses Regelwerk wurde mit großer Sorgfalt erstellt, um ein <strong>professionelles, sicheres und positives 
+                        Umfeld</strong> für alle Beteiligten zu schaffen. Es mag auf den ersten Blick umfangreich erscheinen, aber 
+                        jede Regel hat ihren Zweck und ihren Platz.
+                    </p>
+                    <p>
+                        Wir danken allen Staffmitgliedern für ihr Engagement, ihre Zeit und ihre Bereitschaft, diese Regeln einzuhalten. 
+                        Gemeinsam machen wir Emergency NeuMünster zu einem besseren Ort. Bei Fragen, Anregungen oder Unklarheiten 
+                        steht die Projektleitung jederzeit zur Verfügung. Danke, dass du Teil unseres Teams bist!
+                    </p>
+                </div>
+                <div class="rule-footer">
+                    <span class="severity-badge low">Niedrig</span>
+                    <span class="rule-reference">Abschluss</span>
+                </div>
+            </div>
 
         </div>
-    </main>
+    </div>
 
-    <!-- Footer -->
-    <footer class="rules-footer">
-        <p>© 2026 Emergency NeuMünster Staff Team</p>
-        <p>Questions? Contact server management</p>
-    </footer>
+</div>
+
+<script>
+// Navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remove active class from all nav items
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        
+        // Add active class to clicked item
+        this.classList.add('active');
+        
+        // Hide all pages
+        document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+        
+        // Show selected page
+        const pageId = this.dataset.page;
+        document.getElementById(pageId).classList.add('active');
+    });
+});
+
+// Filter functionality
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        // Remove active class from all filter buttons
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        const filter = this.dataset.filter;
+        
+        // Show/hide rules based on filter
+        document.querySelectorAll('.rule-card').forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+
 </body>
 </html>
